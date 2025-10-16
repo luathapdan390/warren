@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lời Khuyên Đầu Tư của Warren Buffett 🦉</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Lời Khuyên Đầu Tư của Warren Buffett 🦉</h1>
+        <p>Tập trung vào giá trị, chất lượng và sự kiên nhẫn.</p>
+    </header>
+
+    <div class="container">
+        <section id="formula-section">
+            <h2>💰 Công Thức Giá Trị Đầu Tư Tiềm Năng</h2>
+            <p class="formula-display">
+                $V = (\text{Chất lượng Công ty} \times \text{Tiềm năng Tăng trưởng}) / \text{Hệ số Định giá}$
+            </p>
+
+            <div class="input-group">
+                <label for="cq">1. Chất lượng Công ty (CQ - Thang 1-10):</label>
+                <input type="number" id="cq" value="7" min="1" max="10" step="0.5" oninput="calculateValue()">
+            </div>
+            
+            <div class="input-group">
+                <label for="gp">2. Tiềm năng Tăng trưởng (GP - Ví dụ: 0.15 cho 15%):</label>
+                <input type="number" id="gp" value="0.15" min="0.01" max="1" step="0.01" oninput="calculateValue()">
+            </div>
+
+            <div class="input-group">
+                <label for="vf">3. Hệ số Định giá (VF - Thang 1-5, càng thấp giá càng hợp lý):</label>
+                <input type="number" id="vf" value="3" min="1" max="5" step="0.1" oninput="calculateValue()">
+            </div>
+
+            <div class="result-box">
+                <h3>⭐ Giá trị Đầu tư Tiềm năng (V):</h3>
+                <span id="result">Đang tính...</span>
+                <p class="advice-note" id="advice-note">Giá trị càng cao, tiềm năng càng lớn.</p>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="chart-section">
+            <h2>📈 Biểu Đồ Thay Đổi (Ảnh hưởng của các yếu tố)</h2>
+            <div class="chart-container">
+                <canvas id="valueChart"></canvas>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="flashcards-section">
+            <h2>💡 Flashcards Lời Khuyên Cốt Lõi (Click để lật thẻ)</h2>
+            <div class="flashcard-container">
+                <div class="flashcard" id="card1">
+                    <div class="front">Mua những gì bạn hiểu.</div>
+                    <div class="back">"Đừng bao giờ đầu tư vào một doanh nghiệp mà bạn không thể hiểu."</div>
+                </div>
+                <div class="flashcard" id="card2">
+                    <div class="front">Thị trường không phải là Thầy của bạn.</div>
+                    <div class="back">"Giá là thứ bạn phải trả. Giá trị là thứ bạn nhận được."</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Mô phỏng Lời Khuyên Đầu Tư</p>
+    </footer>
+
+    <script>
+        let valueChart; // Khai báo biến biểu đồ ở phạm vi toàn cục
+
+        // 1. Hàm Khởi tạo Biểu đồ
+        function initializeChart() {
+            const ctx = document.getElementById('valueChart').getContext('2d');
+            valueChart = new Chart(ctx, {
+                type: 'bar', // Loại biểu đồ cột
+                data: {
+                    labels: ['Chất lượng Công ty (CQ)', 'Tiềm năng Tăng trưởng (GP)', 'Hệ số Định giá (VF)'],
+                    datasets: [{
+                        label: 'Ảnh hưởng tương đối đến Giá trị Đầu tư',
+                        data: [0, 0, 0], // Dữ liệu sẽ được cập nhật
+                        backgroundColor: [
+                            'rgba(76, 175, 80, 0.7)', // Xanh lá (Tích cực)
+                            'rgba(255, 193, 7, 0.7)',  // Vàng (Tăng trưởng)
+                            'rgba(244, 67, 54, 0.7)'   // Đỏ (Tiêu cực/Giảm)
+                        ],
+                        borderColor: [
+                            'rgba(76, 175, 80, 1)',
+                            'rgba(255, 193, 7, 1)',
+                            'rgba(244, 67, 54, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Mức độ Ảnh hưởng (Giá trị ước tính)',
+                                font: { size: 14 }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true
+                        },
+                        title: {
+                            display: true,
+                            text: 'Giá trị Đầu tư Tiềm năng Tổng: 0.000',
+                            font: { size: 16, weight: 'bold' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 2. Hàm Cập nhật Biểu đồ
+        function updateChart(cq, gp, vf, result) {
+            if (valueChart) {
+                // Điều chỉnh dữ liệu để biểu thị mức độ ảnh hưởng (trên cùng 1 thang đo)
+                // CQ: thang 1-10
+                // GP: Tỉ lệ % (nhân 10 để dễ thấy)
+                // VF: Ảnh hưởng nghịch đảo (giá trị càng thấp, ảnh hưởng tốt càng cao)
+                const chartData = [
+                    cq, // Chất lượng
+                    gp * 10, // Tiềm năng (Scale up)
+                    10 / vf  // Định giá (Ảnh hưởng nghịch đảo: 10/VF)
+                ];
+
+                valueChart.data.datasets[0].data = chartData;
+                valueChart.options.plugins.title.text = `Giá trị Đầu tư Tiềm năng Tổng: ${result.toFixed(3)}`;
+                valueChart.update();
+            }
+        }
+
+        // 3. Hàm Tính toán và Tổng hợp
+        function calculateValue() {
+            const cq = parseFloat(document.getElementById('cq').value) || 0;
+            const gp = parseFloat(document.getElementById('gp').value) || 0;
+            const vf = parseFloat(document.getElementById('vf').value) || 1; 
+
+            let result = 0;
+            if (vf !== 0) {
+                result = (cq * gp) / vf;
+            }
+
+            // Hiển thị kết quả & Gợi ý
+            const resultElement = document.getElementById('result');
+            const adviceNote = document.getElementById('advice-note');
+            
+            resultElement.textContent = result.toFixed(3);
+
+            if (result > 2.5) {
+                adviceNote.textContent = "Potentital Rất Cao! Công ty Tốt, Giá Tốt.";
+                adviceNote.style.backgroundColor = '#4CAF50';
+            } else if (result > 1) {
+                adviceNote.textContent = "Potentital Tốt. Cân nhắc Kỹ hơn về Định giá.";
+                adviceNote.style.backgroundColor = '#FFC107';
+            } else {
+                adviceNote.textContent = "Potentital Thấp. Xem xét lại Chất lượng hoặc Giá mua.";
+                adviceNote.style.backgroundColor = '#F44336';
+            }
+
+            // Cập nhật biểu đồ
+            updateChart(cq, gp, vf, result); 
+        }
+
+        // 4. Khởi tạo khi tải trang (Đảm bảo chạy lần đầu)
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeChart();
+            calculateValue(); // Tính toán và vẽ biểu đồ ban đầu
+            
+            // JavaScript cho hiệu ứng lật Flashcard
+            document.querySelectorAll('.flashcard').forEach(card => {
+                card.addEventListener('click', () => {
+                    card.classList.toggle('flipped');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

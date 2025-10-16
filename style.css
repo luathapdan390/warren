@@ -1,0 +1,198 @@
+/* Thiết lập chung */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+header {
+    background-color: #004c8f; /* Màu xanh đậm của 'tài chính' */
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px 8px 0 0;
+}
+
+header h1 {
+    margin-top: 0;
+    font-size: 2em;
+}
+
+h2 {
+    color: #007bff;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 30px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #ccc;
+    margin: 30px 0;
+}
+
+/* Phần Công thức */
+#formula-section {
+    padding: 15px;
+    border: 1px dashed #ccc;
+    border-radius: 5px;
+}
+
+.formula-display {
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center;
+    margin: 20px 0;
+    color: #d9534f; /* Màu đỏ cho công thức */
+    /* Dùng LaTeX cho công thức (ví dụ: MathJax), nhưng ở đây chỉ là text */
+}
+
+/* Các trường nhập liệu */
+.input-group {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.input-group label {
+    flex: 2;
+    font-weight: bold;
+}
+
+.input-group input[type="number"] {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+    text-align: right;
+}
+
+/* Kết quả */
+.result-box {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #e9f7ff;
+    border: 2px solid #007bff;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.result-box h3 {
+    margin-top: 0;
+    color: #004c8f;
+}
+
+#result {
+    font-size: 3em;
+    font-weight: 900;
+    color: #28a745; /* Xanh lá cây nổi bật */
+    display: block;
+    margin: 10px 0;
+}
+
+.advice-note {
+    padding: 10px;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+    transition: background-color 0.5s ease;
+}
+
+/* Biểu đồ (Khung) */
+.chart-container {
+    height: 300px; /* Chiều cao cố định cho biểu đồ */
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+/* Flashcards */
+.flashcard-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    perspective: 1000px; /* Cần thiết cho hiệu ứng lật 3D */
+}
+
+.flashcard {
+    width: 250px;
+    height: 150px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    cursor: pointer;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.flashcard.flipped {
+    transform: rotateY(180deg);
+}
+
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 1.1em;
+    text-align: center;
+    font-weight: bold;
+}
+
+.front {
+    background-color: #ffeb3b; /* Vàng chanh */
+    color: #333;
+    z-index: 2;
+}
+
+.back {
+    background-color: #607d8b; /* Xám xanh */
+    color: white;
+    transform: rotateY(180deg);
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+    color: #777;
+    font-size: 0.9em;
+}
+
+/* Responsive cơ bản */
+@media (max-width: 600px) {
+    .container {
+        margin: 10px;
+        padding: 15px;
+    }
+    .input-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .input-group label, .input-group input {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    .flashcard-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
